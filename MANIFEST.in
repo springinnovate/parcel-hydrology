@@ -1,0 +1,2 @@
+include native/build.sh native/parcel_mgb.f90
+include examples/*.py
