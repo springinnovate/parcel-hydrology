@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parcel-hydrology"
+version = "0.1.0"
+description = "Daily parcel water balance and hourly routing to river reaches"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "numba>=0.61,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "black>=25", "ruff>=0.11", "mypy>=1.14", "build>=1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+parcel_hydrology = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+
+[[tool.mypy.overrides]]
+module = "numba"
+ignore_missing_imports = true
